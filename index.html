@@ -1,0 +1,379 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jigyasa ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3,#a18cd1);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 35px 22px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.17);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.4);
+    box-shadow: 0 10px 40px rgba(0,0,0,.2);
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(40px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+h1 {
+    font-size: clamp(30px,7vw,48px);
+    margin-bottom: 15px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow:0 0 10px white}
+    to {text-shadow:0 0 30px #ffe3f0}
+}
+
+.name {
+    font-size: clamp(35px,9vw,55px);
+    color: #fff5a5;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.cake {
+    font-size: 90px;
+    margin: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-15px)}
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 20px auto;
+}
+
+button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #ed4c87;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+    transition: .3s;
+    box-shadow: 0 5px 20px #0002;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #fff1a8;
+}
+
+.section {
+    margin-top: 35px;
+    padding: 20px 10px;
+    border-top: 1px solid #ffffff60;
+}
+
+.section h2 {
+    margin-bottom: 18px;
+    color: #fff5a5;
+}
+
+.gift {
+    font-size: 80px;
+    cursor: pointer;
+    display: inline-block;
+    animation: shake 1.5s infinite;
+}
+
+@keyframes shake {
+    0%,100% {transform:rotate(0)}
+    25% {transform:rotate(-10deg)}
+    75% {transform:rotate(10deg)}
+}
+
+#surprise {
+    display: none;
+    font-size: 19px;
+    line-height: 1.8;
+    margin-top: 20px;
+    animation: appear 1s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 25px;
+    animation: hearts 8s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes hearts {
+    0% {transform:translateY(0);opacity:0}
+    20% {opacity:1}
+    100% {transform:translateY(-110vh);opacity:0}
+}
+
+.balloons {
+    position: fixed;
+    bottom: -100px;
+    font-size: 45px;
+    animation: float 10s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.b1 {left:5%;animation-delay:0s}
+.b2 {left:25%;animation-delay:3s}
+.b3 {left:75%;animation-delay:1s}
+.b4 {left:90%;animation-delay:4s}
+
+@keyframes float {
+    0% {transform:translateY(0);opacity:0}
+    20% {opacity:1}
+    100% {transform:translateY(-120vh);opacity:0}
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+#wishes {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+@media(max-width:480px) {
+    body {padding:10px}
+    .container {padding:25px 15px;margin:20px auto}
+    .message {font-size:15px}
+    .cake {font-size:75px}
+    button {font-size:14px;padding:13px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloons b1">🎈</div>
+<div class="balloons b2">🎈</div>
+<div class="balloons b3">🎈</div>
+<div class="balloons b4">🎈</div>
+
+<div class="container">
+
+    <h1>🎉 Happy Birthday 🎉</h1>
+
+    <div class="name">Jigyasa ❤️</div>
+
+    <div class="cake">🎂</div>
+
+    <div class="message">
+        Today is all about YOU! 🥳
+
+        <br>
+        May your birthday be filled with endless
+        happiness, beautiful memories, laughter
+        and lots of love.
+
+        <br>
+        May every dream in your heart come true
+        and may your smile shine brighter every day.
+
+        <br><br>
+        You deserve all the beautiful things
+        life has to offer! 💖
+    </div>
+
+    <button onclick="celebrate()">
+        🎊 Celebrate Birthday
+    </button>
+
+    <!-- Special Gift -->
+    <div class="section">
+        <h2>🎁 A Special Gift For You</h2>
+
+        <div class="gift" onclick="openGift()">🎁</div>
+
+        <p>Tap the gift to open your surprise!</p>
+
+        <div id="surprise">
+            💝 Surprise Jigyasa! 💝
+
+            <br><br>
+
+            You are one of a kind.
+            Never stop smiling, dreaming
+            and spreading happiness.
+
+            <br><br>
+
+            Wishing you 365 days of happiness,
+            success, love and magical moments!
+
+            <br><br>
+
+            Lots of love! ❤️🌹
+        </div>
+    </div>
+
+    <!-- Birthday Wishes -->
+    <div class="section">
+        <h2>🌸 Birthday Special Wishes 🌸</h2>
+
+        <div id="wishes">
+            ✨ Stay Happy<br>
+            💖 Stay Blessed<br>
+            🌈 Keep Shining<br>
+            🦋 Follow Your Dreams<br>
+            🌹 Always Keep Smiling
+        </div>
+    </div>
+
+    <!-- Final message -->
+    <div class="section">
+        <h2>❤️ One Last Thing...</h2>
+
+        <p class="message">
+            May this new chapter of your life
+            be more beautiful than the last.
+
+            <br><br>
+
+            Happy Birthday Once Again,
+            Jigyasa! 🎂🥳
+
+            <br>
+            Keep smiling forever! 💕
+        </p>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ Especially For Jigyasa
+        <br><br>
+        © Birthday Celebration 2026
+    </div>
+
+</div>
+
+<script>
+
+// Birthday celebration confetti
+function celebrate() {
+    const colors = [
+        '#ff0000','#ffd700','#00ffcc',
+        '#ffffff','#ff69b4','#9932cc'
+    ];
+
+    confetti({
+        particleCount:200,
+        spread:150,
+        origin:{y:0.6},
+        colors:colors
+    });
+
+    const end = Date.now() + 4000;
+
+    (function frame() {
+        confetti({
+            particleCount:5,
+            angle:60,
+            spread:60,
+            origin:{x:0},
+            colors:colors
+        });
+
+        confetti({
+            particleCount:5,
+            angle:120,
+            spread:60,
+            origin:{x:1},
+            colors:colors
+        });
+
+        if(Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+}
+
+// Gift opening surprise
+function openGift() {
+    const surprise = document.getElementById("surprise");
+
+    if(surprise.style.display === "block") return;
+
+    surprise.style.display = "block";
+
+    celebrate();
+
+    document.querySelector(".gift").innerHTML = "🎉";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💖","💕","💗","💝"][
+        Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (5+Math.random()*5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),10000);
+}
+
+setInterval(createHeart,700);
+
+// Automatic birthday confetti
+window.onload = function() {
+    setTimeout(() => {
+        celebrate();
+    },1000);
+};
+
+</script>
+
+</body>
+</html>
